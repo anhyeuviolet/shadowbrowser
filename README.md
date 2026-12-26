@@ -9,6 +9,8 @@
 Browse, search and recover files from Windows snapshots (Volume Shadow Copy).<br>
 Fast, crash-resistant, one single `.exe`.
 
+[![Release](https://img.shields.io/github/v/release/anhyeuviolet/shadowbrowser?style=for-the-badge&color=FF7A00)](https://github.com/anhyeuviolet/shadowbrowser/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1A7F42?style=for-the-badge)](LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0F5FB8?style=for-the-badge)
 ![Rust](https://img.shields.io/badge/Rust-2024%20edition-FF7A00?style=for-the-badge&logo=rust&logoColor=white)
 ![Read only](https://img.shields.io/badge/snapshots-read%20only-1A7F42?style=for-the-badge)
@@ -39,11 +41,14 @@ Fast, crash-resistant, one single `.exe`.
 
 ## 🚀 Quick start
 
-1. Run `shadowbrowser.exe`. Windows asks for administrator rights, because only administrators may see snapshots.
+1. Download **[shadowbrowser.exe](https://github.com/anhyeuviolet/shadowbrowser/releases/latest)** and run it. Windows asks for administrator rights, because only administrators may see snapshots.
 2. Pick a drive and a date at the top.
 3. Select files, then press **Export ZIP** or **Export to folder**.
 
-No installer, no service, no drive letters.
+That one file is all you need: no installer, no .NET, no service, no drive letters.
+
+> [!IMPORTANT]
+> The program is not code-signed, so SmartScreen may show *Windows protected your PC*. Choose **More info** → **Run anyway**. You can compare the file with `SHA256SUMS.txt` on the release page.
 
 > [!NOTE]
 > No dates in the list? The drive has no snapshots yet. Turn on *System Protection*, or a *Shadow Copies* schedule on Windows Server.
@@ -128,6 +133,8 @@ shadowbrowser.exe --self-test --out result.txt
 
 This creates one snapshot, tests browsing, searching and exporting on it, then deletes that same snapshot. It refuses to run on a drive that already has snapshots, because adding one can make Windows delete the oldest. Use `--work <folder on another drive>`, or `--allow-existing` if you accept that.
 
+`python tools/release.py` (needs `pefile`) builds and checks the files of a release in `dist/`.
+
 Set `SHADOWBROWSER_AS_INVOKER=1` while building to get a window without the administrator prompt during development.
 
 </details>
@@ -144,3 +151,7 @@ Set `SHADOWBROWSER_AS_INVOKER=1` while building to get a window without the admi
 - Settings and the log are in `%LOCALAPPDATA%\ShadowBrowser\`.
 
 </details>
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Kenny Nguyen. The licences of the libraries inside the program are in `THIRD-PARTY-LICENSES.txt` on the release page.

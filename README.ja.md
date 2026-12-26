@@ -9,6 +9,8 @@
 Windows のスナップショット（ボリューム シャドウ コピー）からファイルを閲覧・検索・復元します。<br>
 高速で落ちにくく、`.exe` ファイル 1 つで動きます。
 
+[![Release](https://img.shields.io/github/v/release/anhyeuviolet/shadowbrowser?style=for-the-badge&color=FF7A00)](https://github.com/anhyeuviolet/shadowbrowser/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1A7F42?style=for-the-badge)](LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0F5FB8?style=for-the-badge)
 ![Rust](https://img.shields.io/badge/Rust-2024%20edition-FF7A00?style=for-the-badge&logo=rust&logoColor=white)
 ![読み取り専用](https://img.shields.io/badge/%E3%82%B9%E3%83%8A%E3%83%83%E3%83%97%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A%E5%B0%82%E7%94%A8-1A7F42?style=for-the-badge)
@@ -39,11 +41,14 @@ Windows のスナップショット（ボリューム シャドウ コピー）�
 
 ## 🚀 使い方
 
-1. `shadowbrowser.exe` を起動します。スナップショットは管理者しか参照できないため、Windows が管理者権限の確認を表示します。
+1. **[shadowbrowser.exe](https://github.com/anhyeuviolet/shadowbrowser/releases/latest)** をダウンロードして起動します。スナップショットは管理者しか参照できないため、Windows が管理者権限の確認を表示します。
 2. 画面上部でドライブと日時を選びます。
 3. ファイルを選択し、**Export ZIP**（ZIP 出力）または **Export to folder**（フォルダーへ出力）を押します。
 
-インストールもサービスの常駐も不要で、ドライブ文字も使いません。
+必要なのはこのファイル 1 つだけです。インストール、.NET、常駐サービスは不要で、ドライブ文字も使いません。
+
+> [!IMPORTANT]
+> コード署名をしていないため、SmartScreen が「Windows によって PC が保護されました」と表示することがあります。**詳細情報** → **実行** を選んでください。ファイルはリリース ページの `SHA256SUMS.txt` と照合できます。
 
 > [!NOTE]
 > 初回は画面がベトナム語で表示されます。右上の **⋯** → **Ngôn ngữ / Language** → **English** で英語に切り替えられます。
@@ -131,6 +136,8 @@ shadowbrowser.exe --self-test --out result.txt
 
 スナップショットを 1 つ作成し、閲覧・検索・出力を確認したあと、作成したスナップショットだけを削除します。すでにスナップショットがあるドライブでは実行を中止します。新しく作ると、Windows が最も古いものを削除することがあるためです。その場合は `--work <別のドライブのフォルダー>` を指定するか、了承のうえで `--allow-existing` を付けてください。
 
+`python tools/release.py`（`pefile` が必要）を実行すると、リリース用のファイルを `dist/` に作成し、内容を確認します。
+
 開発中は、環境変数 `SHADOWBROWSER_AS_INVOKER=1` を設定してビルドすると、管理者権限の確認なしで画面を開けます。
 
 </details>
@@ -147,3 +154,7 @@ shadowbrowser.exe --self-test --out result.txt
 - 設定とログは `%LOCALAPPDATA%\ShadowBrowser\` に保存されます。
 
 </details>
+
+## 📄 ライセンス
+
+[MIT](LICENSE) © 2026 Kenny Nguyen。プログラムに含まれるライブラリのライセンスは、リリース ページの `THIRD-PARTY-LICENSES.txt` に記載しています。

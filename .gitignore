@@ -6,5 +6,6 @@
 
 # Rust
 /target/
+/dist/
 **/*.rs.bk
 *.pdb

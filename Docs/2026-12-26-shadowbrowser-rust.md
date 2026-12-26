@@ -2,13 +2,13 @@
 task: shadowbrowser-rust
 date: 2026-12-26
 status: passed
-approval: pending
-approval_ref:
+approval: approved
+approval_ref: D-261226-PHAT-HANH
 ---
 
 # Việc nhẹ · Viết lại ShadowExplorer bằng Rust
 
-**Kết quả.** Bản Rust đã chạy được, có lọc, tìm kiếm và xuất ZIP. 10/10 tiêu chí đạt trên bản cuối, gồm cả bài thử với snapshot thật (14/14 bước). Còn chờ người duyệt dùng thử.
+**Kết quả.** Bản Rust đã chạy được, có lọc, tìm kiếm và xuất ZIP. 10/10 tiêu chí đạt trên bản cuối, gồm cả bài thử với snapshot thật (14/14 bước). Người duyệt đã nhận và cho phát hành 1.0.0.
 
 ## Việc được giao
 
@@ -73,7 +73,12 @@ Các test cho chúng đã được kiểm ngược: gỡ từng bản sửa (9 c
 - README tiếng Anh, Việt, Nhật; ảnh giao diện trong `Docs/images/` (chụp bằng test `readme_pictures`).
 - Icon mới sinh bằng Codex (`codex-anh`), hai bản vẽ: `assets/icon-large.png` cho cỡ từ 40 px, `assets/icon-small.png` cho cỡ 16 tới 32 px. Đóng gói bằng `assets/make_icon.py`.
 
+- Exe không còn cần `vcruntime140.dll` (`.cargo/config.toml`, kiểm bằng `tools/check_dlls.py`).
+- Phát hành bằng `tools/release.py`: bỏ đường dẫn máy build khỏi exe, kiểm DLL, gom giấy phép thư viện.
+
 ## Chưa kiểm
+
+- Máy Windows mới cài, chưa có Visual C++ Redistributable.
 
 - Người dùng tự dùng thử trong cửa sổ thật.
 - Hộp thoại chọn nơi lưu của Windows, bấm bằng tay trong cửa sổ thật.
@@ -106,3 +111,4 @@ Mọi tệp mới nằm trong `D:\AppDev\shadowbrowser`. Thư mục bản gốc 
 
 - 2026-12-26: "chạy self-test" (lần đầu).
 - 2026-12-26: "1 có. 2 có. 3 làm the6msau. 4 Viết README Anh Việt Nhật giúp tôi, Fancy vào. Sinh Icon cho app nhé, mũi tên quay về quá khứ trên ổ đĩa." Nghĩa là: cho chạy lại self-test, cho commit, các kiểu xem làm sau, thêm README ba thứ tiếng và icon mới. Chưa có lời duyệt cho cả việc.
+- D-261226-PHAT-HANH, 2026-12-26: "Hiện tại ổn rồi. Commit. Push đến URL git. Phát hành bản 1.0.0 là xong. Cảm ơn nhiều! License là MIT nhé."

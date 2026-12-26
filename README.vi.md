@@ -9,6 +9,8 @@
 Xem, tìm và khôi phục tệp từ snapshot của Windows (Volume Shadow Copy).<br>
 Nhanh, khó crash, chỉ một tệp `.exe`.
 
+[![Release](https://img.shields.io/github/v/release/anhyeuviolet/shadowbrowser?style=for-the-badge&color=FF7A00)](https://github.com/anhyeuviolet/shadowbrowser/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1A7F42?style=for-the-badge)](LICENSE)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0F5FB8?style=for-the-badge)
 ![Rust](https://img.shields.io/badge/Rust-2024%20edition-FF7A00?style=for-the-badge&logo=rust&logoColor=white)
 ![Chỉ đọc](https://img.shields.io/badge/snapshot-ch%E1%BB%89%20%C4%91%E1%BB%8Dc-1A7F42?style=for-the-badge)
@@ -39,11 +41,14 @@ Nhanh, khó crash, chỉ một tệp `.exe`.
 
 ## 🚀 Bắt đầu nhanh
 
-1. Mở `shadowbrowser.exe`. Windows hỏi quyền quản trị, vì chỉ quản trị viên mới được xem snapshot.
+1. Tải **[shadowbrowser.exe](https://github.com/anhyeuviolet/shadowbrowser/releases/latest)** về rồi mở. Windows hỏi quyền quản trị, vì chỉ quản trị viên mới được xem snapshot.
 2. Chọn ổ đĩa và ngày giờ ở thanh phía trên.
 3. Chọn các tệp cần lấy rồi bấm **Xuất ZIP** hoặc **Xuất ra thư mục**.
 
-Không cần cài đặt, không chạy dịch vụ ngầm, không chiếm chữ cái ổ đĩa.
+Chỉ cần đúng một tệp đó: không cài đặt, không cần .NET, không chạy dịch vụ ngầm, không chiếm chữ cái ổ đĩa.
+
+> [!IMPORTANT]
+> Chương trình chưa có chữ ký số, nên SmartScreen có thể hiện *Windows protected your PC*. Bấm **More info** → **Run anyway**. Bạn có thể đối chiếu tệp với `SHA256SUMS.txt` ở trang phát hành.
 
 > [!NOTE]
 > Danh sách ngày giờ trống? Ổ đó chưa có snapshot. Hãy bật *System Protection*, hoặc đặt lịch *Shadow Copies* trên Windows Server.
@@ -128,6 +133,8 @@ shadowbrowser.exe --self-test --out ketqua.txt
 
 Lệnh này tạo một snapshot, thử duyệt, tìm và xuất trên đó, rồi xoá đúng snapshot vừa tạo. Nó từ chối chạy trên ổ đã có snapshot, vì tạo thêm có thể khiến Windows xoá bản cũ nhất. Khi đó dùng `--work <thư mục trên ổ khác>`, hoặc `--allow-existing` nếu bạn chấp nhận.
 
+`python tools/release.py` (cần `pefile`) build và kiểm các tệp phát hành, đặt trong `dist/`.
+
 Khi phát triển, đặt `SHADOWBROWSER_AS_INVOKER=1` lúc build để mở cửa sổ mà không bị hỏi quyền quản trị.
 
 </details>
@@ -144,3 +151,7 @@ Khi phát triển, đặt `SHADOWBROWSER_AS_INVOKER=1` lúc build để mở c�
 - Cài đặt và nhật ký nằm ở `%LOCALAPPDATA%\ShadowBrowser\`.
 
 </details>
+
+## 📄 Giấy phép
+
+[MIT](LICENSE) © 2026 Kenny Nguyen. Giấy phép của các thư viện nằm trong chương trình có ở tệp `THIRD-PARTY-LICENSES.txt` tại trang phát hành.
