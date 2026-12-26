@@ -1,0 +1,10 @@
+# Ban goc ShadowExplorer (khong phan phoi lai)
+/ShadowExplorerPortable-0.9/
+
+# Du lieu phan tich binaries (IDB, ma dich nguoc)
+/RE/
+
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
